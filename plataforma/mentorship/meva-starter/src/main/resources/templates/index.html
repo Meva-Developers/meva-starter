@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Primeiro Dashboard Dev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen">
+
+<div class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-md border border-gray-700">
+
+    <div class="text-center mb-8">
+        <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Desafio Prático 01</span>
+        <h1 class="text-2xl font-bold mt-4">Simulador de Salário Global 🌍</h1>
+        <p class="text-gray-400 text-sm mt-2">Converta seu salário dos sonhos para Dólar usando Java.</p>
+    </div>
+
+    <form action="/calcular" method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-300">Seu salário alvo em Reais (R$)</label>
+            <input type="number" name="salarioReal" required placeholder="Ex: 12000"
+                   class="mt-1 block w-full px-4 py-3 bg-gray-900 border border-gray-600 rounded-lg text-white focus:ring-orange-500 focus:border-orange-500">
+        </div>
+        <button type="submit"
+                class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+            🚀 Executar Código Java
+        </button>
+    </form>
+
+    <div th:if="${calculado}" class="mt-8 p-6 bg-gray-900 rounded-lg border border-green-500 text-center animate-bounce">
+        <p class="text-sm text-gray-400">Resultado do seu Backend:</p>
+        <h2 class="text-3xl font-black text-green-400 mt-2">
+            $ <span th:text="${#numbers.formatDecimal(salarioDolar, 1, 2)}">0.00</span>
+        </h2>
+        <p class="text-xs text-gray-500 mt-2">Cotação usada: R$ <span th:text="${cotacaoUsada}">5.00</span></p>
+    </div>
+
+    <div th:if="${calculado}" class="mt-6 text-center border-t border-gray-700 pt-6">
+        <h3 class="font-bold text-lg">🔥 Você conseguiu!</h3>
+        <p class="text-sm text-gray-400 mt-2 mb-4">Você acabou de rodar seu primeiro código Java conectado a uma interface. Imagina o que você pode fazer em 6 meses?</p>
+        <a href="https://portaldoaluno.metodomeva.com.br/login/login.html" target="_blank"
+           class="block w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 px-4 rounded-lg transition duration-200 shadow-lg shadow-orange-500/30">
+            💹 Fazer Login na Plataforma Meva
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
